@@ -145,4 +145,4 @@ void W_mknode(int z,      // atomic number
   if (W_Lst->x>W_xmax) W_xmax=W_Lst->x;
   W_bo=SINGLE;
 }
-# $Id$
+// $Id$
