@@ -50,9 +50,14 @@ int w_prepare(char *in)
 
   // replace locants: 
   FOR0LT(i,length)
-  { if ((fusie || isspace(in[i])) && isalpha(in[i+1]))
-    { if (!strncmp(in+i," g",2))
+  { if ((fusie || isspace(in[i])) && isalpha(in[i+1])) {
+      if (!strncmp(in+i," g",2))
       { w_seterror("multicyclic point or multiplier: not handled yet");
+        return -1;
+      }
+      int l = in[i+1];
+      if (l == 'X' || l  == 'Y' || l == 'Z') {
+        w_seterror("uncertainty locants X, Y, Z, not handled yet");
         return -1;
       }
       w_OF[o]=in[i+1]-'A'+1;
