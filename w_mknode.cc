@@ -8,7 +8,8 @@ int w_mknode(int ATMNR,int target,int *bond,int mcon,int is_Y) {
    extern int	debug;
    extern Node w_node[MXnnode];
 
-   if (debug > 1) fprintf(stderr,"Call: w_mknode\n");
+   if (debug > 1) fprintf(stderr,"Call: w_mknode(ATMNR=%d target=%d bond=%d mcon=%d is_Y=%d)\n",
+                                                 ATMNR,    target,  *bond,   mcon,   is_Y);
    if (target<0)
       return -1; // once error detected, stay on it
    if (ATMNR==1) // proton? no new node, just increment nr of H's of target
@@ -28,11 +29,13 @@ int w_mknode(int ATMNR,int target,int *bond,int mcon,int is_Y) {
       return -1;
    }
    w_node[w_nnode].z=ATMNR;
-   w_node[w_nnode].free=is_Y?mcon-1:mcon;
-   w_node[w_nnode].charge=is_Y;
+   w_node[w_nnode].free= ////is_Y?mcon-1:
+                   mcon;
+////   w_node[w_nnode].charge=is_Y;
    // (in the ring-decoding program part the .charge member
    // of the node is used to remember if this was a Y;
    // done so to be able to use the same node structure in both program parts)
+   // 20030519 : maar weer weggehaald (met ////). Zie niet waar het bgebruikt wordt...
    if (w_nnode==1)
       w_node[w_nnode].nc=-1;
    else {
