@@ -29,8 +29,10 @@ int w_mkring(int spiro,char *in,int target,int roff,int *bond,int SS) {
    extern Node w_node[MXnnode];
    extern int w_nplotring;
    extern int w_nsubring;
+   extern int	debug;
    extern ring w_sr[MSR];
    int i,j,s,spiroATOM=0,vlag,y=0,l=0,lok=1,st,nr,t,re,rl,e,fl,w_rc,aw=0;
+   if (debug) fprintf(stderr,"Call: w_mkring\n");
    FOR0LT(i,MXRINGSIZE) w_sr[0].pp[i]=0;
    w_sr[0].L=0;
    w_sr[0].B=0;

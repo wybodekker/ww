@@ -13,12 +13,14 @@ char *w_dec_ring() {
    extern int w_AG;
    extern int w_AV;
    extern int w_AO;
+   extern int	debug;
    extern char w_wln[MSTR];
    extern char *w_comment;
    extern char *w_error;
 
    char *pp;
    int i,j;
+   if (debug) fprintf(stderr,"Call: w_dec_ring\n");
    w_bad=FALSE;
    FOR0LT(i,MXnnode) w_node[i]=w_Emp;
    FOR0LT(i,MXTR) w_TR[i]=w_empty_ring;

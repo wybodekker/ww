@@ -5,8 +5,10 @@
 int w_mknode(int ATMNR,int target,int *bond,int mcon,int is_Y) {
    extern int w_bad;
    extern int w_nnode;
+   extern int	debug;
    extern Node w_node[MXnnode];
 
+   if (debug > 1) fprintf(stderr,"Call: w_mknode\n");
    if (target<0)
       return -1; // once error detected, stay on it
    if (ATMNR==1) // proton? no new node, just increment nr of H's of target

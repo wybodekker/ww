@@ -3,7 +3,9 @@
 #include "wiswes.h"
 int w_insert(int plaats,int atoom,int nieuw,int binding,int ap) {
    extern Node w_node[MXnnode];
+   extern int	debug;
    int i;
+   if (debug) fprintf(stderr,"Call: w_insert\n");
    if (ap<0)
       return -1; // once error detected stay on it
    if (plaats>w_node[atoom].nc)

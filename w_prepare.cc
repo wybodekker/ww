@@ -10,11 +10,13 @@ int w_prepare(char *in) {
    extern int w_EL[AVMAX];
    extern int w_GT[AGMAX];
    extern int w_OF[AOMAX];
+   extern int	debug;
    extern char w_wln[MSTR];
    int i,j,t,c;
    int l,length,v=0,g=0,o=0,fusie=0;
    char temp[3],*p;
 
+   if (debug) fprintf(stderr,"Call: w_prepare\n");
    for (i=0;i<MSTR;i++)
       in[i]=0; // for debug purposes only
    length=strlen(strcpy(in,w_wln));

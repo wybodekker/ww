@@ -7,7 +7,9 @@ int w_bridgeb(int i,int j,int *AA,int ap,int tel) {
    extern int w_nsubring;
    extern int w_rotsubcnt;
    extern ring w_sr[MSR];
+   extern int	debug;
    int brug=-1,ai,aj,s,t,u,w_Pu[MRE];
+   if (debug) fprintf(stderr,"Call: w_bridgeb\n");
    FOR0LT(u,MRE) w_Pu[u]=0;
    if (brug<0 && w_sr[i].B && !w_sr[j].B)
       brug=i;

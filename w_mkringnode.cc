@@ -4,7 +4,9 @@
 #include "wiswes.h"
 void w_mkringnode(int This,int nxt,int bind,int z,int zz,int iring) {
    extern Node w_node[MXnnode];
+   extern int	debug;
    int i,fl=0;
+   if (debug > 1) fprintf(stderr,"Call: w_mkringnode\n");
    FOR0LE(i,w_node[This].nc) if (w_node[This].to[i]==nxt)
       fl=1;
    if (!fl)

@@ -14,7 +14,6 @@ char    *comment;
 char    *name;
 float	w_rc,w_zijde;
 float	W_xmax;
-int	debug = 0;
 int	W_bo;
 int	W_initial;	// true for the first wln-character of the code or an addend
 int	W_size;         // current number of available nodes
@@ -54,10 +53,12 @@ atlist	ATOM[]={
               };
 
 Results decode_wln(char *wid,char *ww) {
+   extern int	debug;
    Results r={wid,ww,NULL,NULL,0,NULL};
    Node *N;
    char *p;
    int hasrings=0;
+   if (debug) fprintf(stderr,"Call: decode_wln\n");
    if (strlen(ww)>MSTR) {
       r.error="Wln too long; adopt program";
       return(r);

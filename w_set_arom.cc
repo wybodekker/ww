@@ -5,13 +5,15 @@
 
 int w_set_arom(int vlag) {
    extern int w_nnode;
+   extern int	debug;
    extern Node w_node[MXnnode];
-   int i,j,jc=0,fjc=0,aa,ad,ae,set
-                    =1,opnieuw,frst;
+   int i,j,jc=0,fjc=0,aa,ad,ae,set=1,opnieuw,frst;
+   
+   if (debug) fprintf(stderr,"Call: w_set_arom\n");
+   list_nodes("w_set_arom: start");
    FOR1LE(i,w_nnode) {
       FOR0LE(j,w_node[i].nc) w_node[i].brug[j]=w_node[i].order[j];
    }
-   list_nodes("w_set_arom: start");
    while (set
          ) {
       set

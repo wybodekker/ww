@@ -7,8 +7,10 @@ void w_ringcoord(tring *tr,int nr) {
    extern Node w_node[MXnnode];
    extern float w_rc;
    extern float w_zijde;
+   extern int	debug;
    int i,s,t,L;
    float mx=0.0,my=0.0,hoek,dist,e,f;
+   if (debug) fprintf(stderr,"Call: w_ringcoord\n");
    if (tr[nr].type==SPIRO)
       w_rc+=M_PI/4;
    s=tr[nr].pp[0];

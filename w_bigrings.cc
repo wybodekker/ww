@@ -6,9 +6,11 @@
 void w_bigrings(tring *tr,int nr) {
    extern Node w_node[MXnnode];
    extern int w_nplotring;
+   extern int	debug;
    int i,j,t,ntr=0,sys[25];
    // max 25 ringen in een systeem
    float rt,x,y;
+   if (debug) fprintf(stderr,"Call: w_bigrings\n");
    FOR0LT(i,25) sys[i]=0;
    w_node[1].unc_charge=0;
    FOR1LE(i,w_nplotring) if (tr[i].sys==nr)

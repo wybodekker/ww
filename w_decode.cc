@@ -16,13 +16,14 @@ int w_decode(void) {
    extern tring w_TR[MXTR];
    extern int w_bad;
    extern int w_nnode;
+   extern int	debug;
    extern Node w_node[MXnnode];
    extern int w_nplotring;
    int i,j,t,c,bond=SINGLE,target=1,of=0,roff=0,spiro=0;
    int length,ss=1;
    char *p,*prv,*This,*nxt;
 
-
+   if (debug) fprintf(stderr,"Call: w_decode\n");
    length=w_prepare(in);
    if (length<=0)
       return -1; // return if error

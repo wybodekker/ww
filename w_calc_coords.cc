@@ -7,11 +7,13 @@ void w_calc_coords(int ap) {
    extern tring w_TR[MXTR];
    extern Node w_node[MXnnode];
    extern int w_nplotring;
+   extern int	debug;
    extern float w_rc;
    extern float w_zijde;
    int i,j,t,k;
    // static int draai=-(int)(M_PI/3);
    float hoek,corr;
+   if (debug) fprintf(stderr,"Call: w_calc_coords\n");
    w_rc=M_PI/2;
    w_zijde=BONDLEN;
 

@@ -5,8 +5,10 @@ int w_doubles(int *A,int *F,int ap) {
    extern int w_bad;
    extern Node w_node[MXnnode];
    extern int w_nsubring;
+   extern int	debug;
    int i,j,t,brug=0,fl=1,tel,b;
    int w_E[10],w_D[MSR][MSR],AA[MSR];
+   if (debug) fprintf(stderr,"Call: w_doubles\n");
    FOR0LT(i,w_nsubring) AA[i]=0;
    FOR0LT(i,w_nsubring) {
       w_D[i][i]=0;

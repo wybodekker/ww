@@ -5,9 +5,11 @@ int w_sortrings(int offset) {
    extern int w_nsubring;
    extern int w_bad; // set to TRUE if an error occurs
    extern int w_rotsubcnt; // count iterations in w_rotsubring; needed because there is a bug
+   extern int	debug;
    extern ring w_sr[MSR];
    int i,j,vlag,tel=0,fl=0,fl1=0,psr[MRE],nr[MSR];
 
+   if (debug) fprintf(stderr,"Call: w_sortrings\n");
    FOR0LT(i,MRE) psr[i]=0;
    FOR0LT(i,MSR) nr[i]=0;
 

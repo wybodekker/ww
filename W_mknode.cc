@@ -17,6 +17,7 @@ void W_mknode(int z,             // atomic number
    extern Node  *W_Nde;
    extern Node  *W_Tgt;
    extern Node  W_Emp;
+   extern int	debug;
    int found,turn,nc,tcharge;
    float angle;
    int aromatic;
@@ -29,6 +30,7 @@ void W_mknode(int z,             // atomic number
                    { 90, -90,  0, -36},   // nc=3
                    {108,  36,-36,-108}};  // nc=4
 
+   if (debug > 1) fprintf(stderr,"Call: W_mknode\n");
    ++W_Lst;
    if (W_Lst==W_Max) {
       W_size+=NODEINC;

@@ -14,11 +14,13 @@ char	*W_dec_noring() {
    extern Node	*W_Lst;
    extern Node	*W_Nde;
    extern atlist	ATOM[];
+   extern int	debug;
 
    int i,j,k,n,nh,nsurr,c,aromatic;
    Node *N;      // loop pointer
    char *p;
 
+   if (debug) fprintf(stderr,"Call: W_dec_noring\n");
    W_size=NODEINC;     // initial nr of available nodes; expanded only if necessary
    W_Nde=(Node *)realloc(W_Nde,W_size*sizeof(Node));
    if (!W_Nde) {

@@ -138,6 +138,8 @@ int contab(char *id, char *wln, int molfile_format ) {
    // fields 9/10, 11/12 and 13/14 are like 7/8 for the other attached atoms.
 
    // z, allowed_connections, charge, allowed_connections, charge, ...
+
+   extern int debug;
    int el[][9] = {
                     {  6, 4, 0,-1, 0, 0, 0, 0, 0}, // C
                     {  7, 3, 0, 4, 1, 5, 0,-1, 0}, // N
@@ -150,7 +152,6 @@ int contab(char *id, char *wln, int molfile_format ) {
                     { 53, 0,-1, 1, 0,-1, 0, 0, 0}  // I
                  };
    int i,j;
-   extern int debug;
    Results r;
    r=decode_wln(id,wln);
    if (*r.error) {
@@ -215,10 +216,10 @@ int contab(char *id, char *wln, int molfile_format ) {
    return(0);
 }
 
+int debug = 0;
 int main(int argc, char **argv) {
    extern char *comment,*name;
    int molfile_format = 0;
-   extern int debug;
    char id[20],wln[1024];
    int i;
    comment = name = "";
@@ -227,7 +228,7 @@ int main(int argc, char **argv) {
       if (argv[i][0]=='-') {
          switch(argv[i++][1]) {
             case 'd':
-               debug = 1;
+               debug++;
                continue;
             case 'm':
                molfile_format = 1;
