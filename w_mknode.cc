@@ -30,7 +30,7 @@ int w_mknode(int ATMNR,int target,int *bond,int mcon,int is_Y)
     w_node[w_nnode].nc=-1;
   else
   {
-//  if (*bond!=NONE) // 19941111: deze if eromheen gezet om te voorkomens
+  if (*bond!=NONE) // 19941111: deze if eromheen gezet om te voorkomens
                      // dat zouten ergens aan gehangen worden 
     {
       w_node[w_nnode].to[0]=target;
