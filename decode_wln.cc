@@ -8,7 +8,9 @@ char	*W_curr;       	// current character of the WLN string
 char	*w_error;	// will point to the error message if an error occurs
 char	w_wln[MSTR];
 char	*w_wlnid;
-char	*w_comment;
+char	*w_comment;	// comments behind wln
+char    *comment;
+char    *name;
 float	w_rc,w_zijde;
 float	W_xmax;
 int	W_bo;
@@ -58,6 +60,13 @@ Results decode_wln(char *wid,char *ww) {
     r.error="Wln too long; adopt program";
     return(r);
   }
+  // the following  should not be needed...
+  for (int i=0; i<MSTR-1; i++) w_wln[i] = 0;
+  // (but try to feed this to ww:
+  // 1 T D3 B5J
+  // 2 1VO
+  // This goes wrong in W_dec_noring because W_curr can pass end of string
+
   strcpy(w_wln,ww); 				// make a copy: will be altered
   p=w_wln;
   while (*p) {
