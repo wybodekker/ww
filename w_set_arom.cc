@@ -20,8 +20,9 @@ int w_set_arom(int vlag) {
          =0;
       opnieuw=0;
       frst=0;
-      for (i=2; i<=w_nnode && set
-               ==0; i++)
+      for (i=2; i<=w_nnode && set==0; i++)
+      //     ^was 1, but changed it in a prvious revision without 
+      // mentioning it in the commit
             if (w_node[i].nsurr && (w_node[i].z==C_ATOM || w_node[i].z==N_ATOM)) {
                aa=ad=ae=0;
                FOR0LE(j,w_node[i].nc) {
