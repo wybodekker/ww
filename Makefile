@@ -31,6 +31,7 @@ decode_wln.o \
 w_dec_ring.o \
 W_dec_noring.o \
 W_mknode.o \
+list_nodes.o \
 ww.o
 
 $(PROG): libwiswes.a
