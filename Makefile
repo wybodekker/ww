@@ -34,7 +34,7 @@ W_mknode.o \
 list_nodes.o \
 ww.o
 
-$(PROG): libwiswes.a
+$(PROG): depend libwiswes.a
 	cc -o $@ $(PROG).o $(LDFLAGS)
 libwiswes.a: $(OBJ)
 	ar rv libwiswes.a $?
@@ -44,6 +44,3 @@ depend:
 clean:
 	rm -f *~ *.o libwiswes.a
 install:	;	strip $(PROG); mv -f $(PROG) $(HOME)/bin
-
-# DO NOT DELETE THIS LINE -- make depend depends on it.
-
