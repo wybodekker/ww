@@ -22,7 +22,8 @@ void print_molformat(Results r) {
    // count nr_of_bonds
    for (int i=0; i<r.n; i++) {
       for (int j=0; j < (r.nodes+i)->nc; j++) {
-         if ( (r.nodes+i)->to[j] > i ) nr_of_bonds++;
+         if ( (r.nodes+i)->to[j] > i )
+            nr_of_bonds++;
       }
    }
    struct tm *t;
@@ -31,26 +32,27 @@ void print_molformat(Results r) {
    time(&now);
    t = localtime(&now);
    printf("%s\nWD -ww-   %02d%02d%02d%02d%02d2D2000.00000\n%s\n",
-      r.wlnid,
-      (t->tm_mon)+1,
-      t->tm_mday,
-      (t->tm_year)-100,
-      t->tm_hour,
-      t->tm_min,
-      *r.error ? r.error : comment
-      );
+          r.wlnid,
+          (t->tm_mon)+1,
+          t->tm_mday,
+          (t->tm_year)-100,
+          t->tm_hour,
+          t->tm_min,
+          *r.error ? r.error : comment
+         );
 
    printf("%3d%3d                        999 V2000\n",
-      r.n,nr_of_bonds);
+          r.n,nr_of_bonds);
    for (int i=0; i<r.n; i++) {
       int charge = (r.nodes+i)->charge;
-      if (charge == 4 ) charge = 0;
+      if (charge == 4 )
+         charge = 0;
       printf("%10.4f%10.4f    0.    %3s%3d\n",
-         (r.nodes+i)->x*10,
-         (r.nodes+i)->y*10,
-         (r.nodes+i)->sym,
-         charge
-         );
+             (r.nodes+i)->x*10,
+             (r.nodes+i)->y*10,
+             (r.nodes+i)->sym,
+             charge
+            );
    }
    for (int i=0; i<r.n; i++) {
       for (int j=0;j<(r.nodes+i)->nc;j++) {
@@ -73,12 +75,12 @@ void print_oldformat(Results r) {
 
    for (int i=0;i<r.n;i++) {
       printf("%-2s %1d %2d %7.0f %7.0f %1d",
-         (r.nodes+i)->sym,
-         (r.nodes+i)->nh,
-         (r.nodes+i)->charge,
-         (r.nodes+i)->x*20000,
-         (r.nodes+i)->y*20000,
-         (r.nodes+i)->nc );
+             (r.nodes+i)->sym,
+             (r.nodes+i)->nh,
+             (r.nodes+i)->charge,
+             (r.nodes+i)->x*20000,
+             (r.nodes+i)->y*20000,
+             (r.nodes+i)->nc );
       for (int j=0;j<(r.nodes+i)->nc;j++) {
          printf(" %3d %2d", (r.nodes+i)->to[j], (r.nodes+i)->order[j] );
       }
@@ -137,16 +139,16 @@ int contab(char *id, char *wln, int molfile_format ) {
 
    // z, allowed_connections, charge, allowed_connections, charge, ...
    int el[][9] = {
-     {  6, 4, 0,-1, 0, 0, 0, 0, 0}, // C
-     {  7, 3, 0, 4, 1, 5, 0,-1, 0}, // N
-     { 15, 3, 0, 4, 1, 5, 0,-1, 0}, // P
-     {  8, 1,-1, 2, 0,-1, 0, 0, 0}, // O
-     { 16, 1,-1, 2, 0, 4, 0, 6, 0}, // S
-     {  9, 0,-1, 1, 0,-1, 0, 0, 0}, // F
-     { 17, 0,-1, 1, 0,-1, 0, 0, 0}, // Cl
-     { 35, 0,-1, 1, 0,-1, 0, 0, 0}, // Br
-     { 53, 0,-1, 1, 0,-1, 0, 0, 0}  // I
-   };
+                    {  6, 4, 0,-1, 0, 0, 0, 0, 0}, // C
+                    {  7, 3, 0, 4, 1, 5, 0,-1, 0}, // N
+                    { 15, 3, 0, 4, 1, 5, 0,-1, 0}, // P
+                    {  8, 1,-1, 2, 0,-1, 0, 0, 0}, // O
+                    { 16, 1,-1, 2, 0, 4, 0, 6, 0}, // S
+                    {  9, 0,-1, 1, 0,-1, 0, 0, 0}, // F
+                    { 17, 0,-1, 1, 0,-1, 0, 0, 0}, // Cl
+                    { 35, 0,-1, 1, 0,-1, 0, 0, 0}, // Br
+                    { 53, 0,-1, 1, 0,-1, 0, 0, 0}  // I
+                 };
    int i,j;
    extern int debug;
    Results r;
@@ -179,7 +181,8 @@ int contab(char *id, char *wln, int molfile_format ) {
          ncon += o - (o / 10) * 10;
       }
       // problem with T6M DHJ:
-      if ( z == 6 && ncon > 4 && h ) (r.nodes+i)->nh--;
+      if ( z == 6 && ncon > 4 && h )
+         (r.nodes+i)->nh--;
 
       for (int e=0; e<9; e++) {
          if (el[e][0] == z) {
@@ -187,8 +190,7 @@ int contab(char *id, char *wln, int molfile_format ) {
                if (el[e][j] == ncon) {
                   charge=el[e][j+1];
                   break;
-               }
-               else if (el[e][j] == -1) {
+               } else if (el[e][j] == -1) {
                   charge = 9;
                   break;
                }
@@ -198,7 +200,8 @@ int contab(char *id, char *wln, int molfile_format ) {
       }
       if (charge == 9) {
          error(id,"Illegal no. of connections",wln);
-         if (!debug) return(1);
+         if (!debug)
+            return(1);
          (r.nodes+i)->charge = charge;
       }
    }
@@ -206,8 +209,7 @@ int contab(char *id, char *wln, int molfile_format ) {
    // print the connection table
    if (molfile_format) {
       print_molformat(r);
-   }
-   else {
+   } else {
       print_oldformat(r);
    }
    return(0);
@@ -244,15 +246,15 @@ int main(int argc, char **argv) {
             default:
                print_help();
          }
-      }
-      else {
+      } else {
          fprintf(stderr,"illegal argument\n");
          print_help();
       }
    }
    while(1) {
       scanf("%s %[^\n]",id,wln);
-      if ( feof(stdin) ) break;
+      if ( feof(stdin) )
+         break;
       contab(id,wln,molfile_format);
    }
    exit(0);
