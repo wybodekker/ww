@@ -35,7 +35,7 @@ list_nodes.o \
 ww.o
 
 $(PROG): depend libwiswes.a
-	cc -o $@ $(PROG).o $(LDFLAGS)
+	g++ -o $@ $(PROG).o $(LDFLAGS)
 libwiswes.a: $(OBJ)
 	ar rv libwiswes.a $?
 	ranlib libwiswes.a
