@@ -47,9 +47,14 @@ int w_sortrings(int offset)
   // sorteren op aantal begin punten 
   FOR1LE(i,w_sr[fl].L) psr[w_sr[fl].pp[i]]=1;
   nr[fl]=1; fl=fl1=i=0; tel=2;
-  while (tel<=w_nsubring) 
-  { if (i<w_nsubring && !nr[i]) 
-    { fl1=0; FOR1LE(j,w_sr[i].L) if (psr[w_sr[i].pp[j]]) fl1++;
+  int itest = 0;
+  while (tel<=w_nsubring ) {
+    if (++itest>100) {
+       w_seterror("looping in w_sortrings - error in wln-code?");
+       return 1;
+    }
+    if (i<w_nsubring && !nr[i]) {
+      fl1=0; FOR1LE(j,w_sr[i].L) if (psr[w_sr[i].pp[j]]) fl1++;
       if (fl1>=2) 
       { nr[i]=tel++;
         w_rotsubcnt=0; w_bad=FALSE;
