@@ -3,6 +3,7 @@
 // input
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include "decode_wln.h"
@@ -88,12 +89,15 @@ void print_oldformat(Results r) {
    }
 }
 
-void error(char *id,char *mess, char *wln) {
+void error(char *id,char *mess, int *vals, char *wln) {
    // print error messages to standard error but also to
    // standard output, so that piped
    // programs reading the connection table can detect the error
-   printf("Error in %s: %s WLN: %s\n",id,mess,wln);
-   fprintf(stderr,"Error in %s: %s WLN: %s\n",id,mess,wln);
+   char m[2048]="";
+   sprintf(m,"Error in %s: %s WLN: %s\n",id,mess,wln);
+   
+   printf(m,vals[0],vals[1]);
+   //fprintf(stderr,m,vals[0],vals[1]);
 }
 
 int contab(char *id, char *wln, int molfile_format ) {
@@ -151,18 +155,18 @@ int contab(char *id, char *wln, int molfile_format ) {
                     { 35, 0,-1, 1, 0,-1, 0, 0, 0}, // Br
                     { 53, 0,-1, 1, 0,-1, 0, 0, 0}  // I
                  };
-   int i,j;
+   int i,j,vals[2] = {0,0};
    Results r;
    r=decode_wln(id,wln);
    if (*r.error) {
-      error(id,r.error,wln);
+      error(id,r.error,vals,wln);
       return(1);
    }
    // some final corrections - should be in the code (maybe later)
 
    // find valence of the atoms from charge and bonds;
    // if not correct, change either the charge or the no of hydrogens
-   list_nodes("ww.cc: valence check");
+   list_nodes("ww.cc: starting valence check");
    for (i=0;i<r.n;i++) {
       // valences can be the given value plus 0..adds times 2
       // cok is the charge that is allowed
@@ -175,37 +179,39 @@ int contab(char *id, char *wln, int molfile_format ) {
       int ncon = h;
       for (j=0;j<(r.nodes+i)->nc;j++) {
          if ((r.nodes+i)->to[j] >= r.n) {
-            error(id,"Connection to non-existing atom",wln);
+            vals[0]=i; vals[1]=j;
+            error(id,"Connection from atom %d to non-existing atom %d",vals,wln);
             return(1);
          }
          int o = (r.nodes+i)->order[j];
          ncon += o - (o / 10) * 10;
       }
-      // problem with T6M DHJ:
-      if ( z == 6 && ncon > 4 && h )
-         (r.nodes+i)->nh--;
+//      // problem with T6M DHJ:
+//      if ( z == 6 && ncon > 4 && h )
+//         (r.nodes+i)->nh--;
 
-      for (int e=0; e<9; e++) {
-         if (el[e][0] == z) {
-            for (int j=1; j<9; j+=2) {
-               if (el[e][j] == ncon) {
-                  charge=el[e][j+1];
-                  break;
-               } else if (el[e][j] == -1) {
-                  charge = 9;
-                  break;
-               }
-            }
-            break;
-         }
-      }
-      if (charge == 9) {
-         error(id,"Illegal no. of connections",wln);
-         if (!debug)
-            return(1);
-         (r.nodes+i)->charge = charge;
-      }
+//      for (int e=0; e<9; e++) {
+//         if (el[e][0] == z) {
+//            for (int j=1; j<9; j+=2) {
+//               if (el[e][j] == ncon) {
+//                  charge=el[e][j+1];
+//                  break;
+//               } else if (el[e][j] == -1) {
+//                  charge = 9;
+//                  break;
+//               }
+//            }
+//            break;
+//         }
+//      }
+//      if (charge == 9) {
+//         error(id,"Illegal no. of connections",wln);
+//         if (!debug)
+//            return(1);
+//         (r.nodes+i)->charge = charge;
+//      }
    }
+   list_nodes("ww.cc: done valence check");
 
    // print the connection table
    if (molfile_format) {
@@ -253,7 +259,12 @@ int main(int argc, char **argv) {
       }
    }
    while(1) {
-      scanf("%s %[^\n]",id,wln);
+      // the id and wln are separated by 1 whitespace character
+      // (tab or space). Thus the wln my start with another space,
+      // which will make it an inorganic formula
+      scanf("%[^\t ]%*c%[^\n]%*c",id,wln);
+      //     ^id    ^  ^wln  ^newline
+      //            |first tab or space 
       if ( feof(stdin) )
          break;
       contab(id,wln,molfile_format);
