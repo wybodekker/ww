@@ -169,4 +169,5 @@ int	w_find_hydrogen(int *np);
 char	*w_dec_ring(void);
 char	*W_dec_noring(void);
 void	W_mknode(int z, int order, int nh, int valence, int nsurr, int charge);
+void	list_nodes(char *message);
 // $Id$
