@@ -13,6 +13,7 @@ char    *comment;
 char    *name;
 float	w_rc,w_zijde;
 float	W_xmax;
+int	debug = 0;
 int	W_bo;
 int	W_initial;	// true for the first wln-character of the code or an addend
 int	W_size;         // current number of available nodes 
