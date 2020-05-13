@@ -29,4 +29,3 @@ int w_insert(int plaats,int atoom,int nieuw,int binding,int ap) {
    return ap;
 }
 
-// $Id$

@@ -421,4 +421,3 @@ char	*W_dec_noring() {
    w_nnode=W_Lst-W_Nde+1; // just for the decode_wln routine
    return("");
 }
-// $Id$

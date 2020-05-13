@@ -85,4 +85,3 @@ int w_set_arom(int vlag) {
 }
 
 
-// $Id$

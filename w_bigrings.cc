@@ -42,4 +42,3 @@ void w_bigrings(tring *tr,int nr) {
    w_node[1].unc_charge=1;
 }
 
-// $Id$

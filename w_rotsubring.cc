@@ -16,4 +16,3 @@ void w_rotsubring(int nr) {
    w_sr[nr].pp[w_sr[nr].L]=w_sr[nr].pp[0];
 }
 
-// $Id$

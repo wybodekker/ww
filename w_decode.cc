@@ -351,4 +351,3 @@ int w_decode(void) {
    return w_bad?-1:0;
 }
 
-// $Id$

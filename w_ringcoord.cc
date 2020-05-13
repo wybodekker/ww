@@ -72,4 +72,3 @@ void w_ringcoord(tring *tr,int nr) {
    // bereken midden cirkel
 }
 
-// $Id$

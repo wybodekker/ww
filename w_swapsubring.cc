@@ -11,4 +11,3 @@ void w_swapsubring(int A,int B) {
    w_sr[B]=temp;
 }
 
-// $Id$

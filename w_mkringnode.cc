@@ -30,4 +30,3 @@ void w_mkringnode(int This,int nxt,int bind,int z,int zz,int iring) {
    }
 }
 
-// $Id$

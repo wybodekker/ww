@@ -1,9 +1,10 @@
-# $Id$
 PROG		= ww
-LIBDIR		= -L.
-LIBS		= -lwiswes -lm
-CFLAGS		= -g -Wall $(DBXFLAGS) 
-CPPFLAGS	= -g -Wall $(DBXFLAGS) 
+LIBDIR		= -L. -L/usr/local/lib -L/usr/lib
+LIBS            = -lsimplot -lxview -lolgx -lX11 -lm
+INCLUDE		= -I/usr/include -I/usr/local/include -I/usr/lib/gcc/x86_64-linux-gnu/8/include -I/usr/include/x86_64-linux-gnu
+DBXFLAGS	= -g
+CFLAGS  	= -g -Wall $(DBXFLAGS) -Dlinux $(INCLUDE)
+CPPFLAGS  	= -g -Dlinux -Wall $(DBXFLAGS) $(INCLUDE)
 LDFLAGS		= $(LIBDIR) $(LIBS)
 
 OBJ = \
@@ -34,13 +35,9 @@ W_mknode.o \
 list_nodes.o \
 ww.o
 
-$(PROG): depend libwiswes.a
-	g++ -o $@ $(PROG).o $(LDFLAGS)
-libwiswes.a: $(OBJ)
-	ar rv libwiswes.a $?
-	ranlib libwiswes.a
-depend:
-	makedepend *.cc *.h
-clean:
-	rm -f *~ *.o libwiswes.a
+$(PROG): 	depend $(OBJ); cc -o $@ $(OBJ) $(LDFLAGS)
+conv:		conv.o;	cc -o $@ conv.o $(LDFLAGS)
+clean:		;	rm -f *.o *~ *.bak core $(PROG)
 install:	;	strip $(PROG); mv -f $(PROG) $(HOME)/bin
+depend:
+	makedepend $(INCLUDE) *.cc

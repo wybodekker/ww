@@ -34,4 +34,3 @@ int w_bridgea(int i,int j,int *B,int tel,int *D) {
    return 1;
 }
 
-// $Id$

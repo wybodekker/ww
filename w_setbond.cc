@@ -20,4 +20,3 @@ void w_setbond(int from,int to,int bond) {
    }
 }
 
-// $Id$

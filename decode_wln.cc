@@ -152,4 +152,3 @@ Results decode_wln(char *wid,char *ww) {
    r.wln=w_wln;
    return(r);
 }
-// $Id$

@@ -13,4 +13,3 @@ int w_double(int r1,int r2,int *d) {
    return y;
 }
 
-// $Id$

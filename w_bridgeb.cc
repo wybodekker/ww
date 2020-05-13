@@ -71,4 +71,3 @@ int w_bridgeb(int i,int j,int *AA,int ap,int tel) {
    return brug;
 }
 
-// $Id$

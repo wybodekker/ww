@@ -76,4 +76,3 @@ int w_mknode(int ATMNR,int target,int *bond,int mcon,int is_Y) {
    return target;
 }
 
-// $Id$

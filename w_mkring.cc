@@ -568,4 +568,3 @@ int w_mkring(int spiro,char *in,int target,int roff,int *bond,int SS) {
    return 0;
 }
 
-// $Id$

@@ -57,4 +57,3 @@ int w_doubles(int *A,int *F,int ap) {
    return 1;
 }
 
-// $Id$

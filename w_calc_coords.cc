@@ -70,4 +70,3 @@ void w_calc_coords(int ap) {
    }
 }
 
-// $Id$

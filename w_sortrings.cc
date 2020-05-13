@@ -102,4 +102,3 @@ int w_sortrings(int offset) {
    return 0;
 }
 
-// $Id$

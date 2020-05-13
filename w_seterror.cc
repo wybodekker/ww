@@ -8,4 +8,3 @@ void w_seterror(char *mess) {
    w_bad=TRUE;
 }
 
-// $Id$

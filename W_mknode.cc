@@ -167,4 +167,3 @@ void W_mknode(int z,             // atomic number
 }
 
 
-// $Id$

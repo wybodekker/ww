@@ -87,4 +87,3 @@ char *w_dec_ring() {
 
    return(w_error);
 }
-// $Id$
