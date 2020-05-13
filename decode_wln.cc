@@ -129,10 +129,10 @@ Results decode_wln(char *wid,char *ww) {
       int i,j,k;
       for (i=1;i<=w_nnode;i++) {
          // correction of an error, should not be needed :
-//         k=w_node[i].nc;
-//         while (!w_node[i].to[k])
-//            k--;
-//         w_node[i].nc=++k;
+         k=w_node[i].nc;
+         while (!w_node[i].to[k])
+            k--;
+         w_node[i].nc=++k;
          // find the element symbol:
          w_node[i].sym=ATOM[w_node[i].z].sym;
          // ring-part counts atoms from 1, so subtract 1:
