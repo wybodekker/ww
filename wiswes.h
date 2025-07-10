@@ -1,6 +1,6 @@
 // program for decoding wiswesser codes
 // written by W.H. Dekker
-//            wybo@dekkerdocumenten.nl
+//            wybodekker@me.com
 //
 // problemen:
 // - spiroringen doen het niet meer, gaan wel goed in jac.c
